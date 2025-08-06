@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Menu - Online Food Delivery</title>
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+    <!-- Fontawesome CSS -->
+    <link rel="stylesheet" href="css/font-awesome/css/font-awesome.css">
+    <!-- Hover CSS -->
+    <link rel="stylesheet" href="css/hover-min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Bundle Suggestions CSS -->
+    <link rel="stylesheet" href="css/bundle-suggestions.css">
+</head>
+<body>
+    <!-- Navigation Section Start -->
+    <header class="navbar">
+        <nav id="site-top-nav" class="navbar-menu navbar-fixed-top">
+            <div class="container">
+                <!-- logo -->
+                <div class="logo">
+                    <a href="index.html" title="Logo">
+                        <img src="img/logo.png" alt="Logo" class="img-responsive">
+                    </a>
+                </div>
+                <!-- Main Menu -->
+                <div class="menu text-right">
+                    <ul>
+                        <li><a class="hvr-underline-from-center" href="index.html">Home</a></li>
+                        <li><a class="hvr-underline-from-center" href="categories.html">Categories</a></li>
+                        <li><a class="hvr-underline-from-center" href="foods.html">Foods</a></li>
+                        <li><a class="hvr-underline-from-center" href="foods-enhanced.html">Enhanced Menu</a></li>
+                        <li><a class="hvr-underline-from-center" href="order.html">Order</a></li>
+                        <li><a class="hvr-underline-from-center" href="contact.html">Contact</a></li>
+                        <li><a class="hvr-underline-from-center" href="login.html">Login</a></li>
+                        <li>
+                            <a id="shopping-cart" class="shopping-cart">
+                                <i class="fa fa-cart-arrow-down"></i>
+                                <span class="badge" id="cart-count">0</span>
+                            </a>
+                            <div id="cart-content" class="cart-content">
+                                <h3 class="text-center">Shopping Cart</h3>
+                                <div id="cart-items"></div>
+                                <a href="order.html" class="btn-primary">Confirm Order</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <!-- Navigation Section End -->
+
+    <!-- Food Search Section Start -->
+    <section class="food-search text-center" >
+        <div class="container">
+            <form action="" id="search-form">
+                <input type="search" id="search-input" placeholder="Search for food..." required>
+                <input type="submit" value="Search" class="btn-primary">
+            </form>
+        </div>
+    </section>
+    <!-- Food Search Section End -->
+
+    <!-- User Preferences Panel -->
+    <section class="container">
+        <div class="preferences-panel" id="preferences-panel">
+            <h3 class="preferences-title">
+                <i class="fa fa-user-circle"></i> Personalize Your Experience
+            </h3>
+            <div class="preference-group">
+                <label class="preference-label">Dietary Preferences:</label>
+                <div class="preference-options" id="dietary-preferences">
+                    <div class="preference-option" data-pref="healthy">Healthy</div>
+                    <div class="preference-option" data-pref="vegetarian">Vegetarian</div>
+                    <div class="preference-option" data-pref="indulgent">Indulgent</div>
+                </div>
+            </div>
+            <div class="preference-group">
+                <label class="preference-label">Budget Range:</label>
+                <div class="preference-options" id="budget-preferences">
+                    <div class="preference-option" data-budget="budget">Budget ($15-25)</div>
+                    <div class="preference-option active" data-budget="standard">Standard ($20-35)</div>
+                    <div class="preference-option" data-budget="premium">Premium ($30-50)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Promotional Banner -->
+    <section class="container" id="promotional-section">
+        <!-- Dynamic banners will be inserted here -->
+    </section>
+
+    <!-- Bundle Suggestions Section -->
+    <section class="bundle-suggestions">
+        <div class="container">
+            <h2>🍽️ Personalized Meal Bundles</h2>
+            <div class="heading-border"></div>
+            <div id="bundle-loading" class="bundle-loading" style="display: none;">
+                <div class="loading-spinner"></div>
+            </div>
+            <div class="bundle-grid" id="bundle-grid">
+                <!-- Bundle suggestions will be dynamically generated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Menu Sections -->
+    <section class="container">
+        <!-- Promoted Items -->
+        <div class="dynamic-menu-section" id="promoted-section">
+            <div class="section-header">
+                <h3 class="section-title">🔥 Trending Now</h3>
+                <div class="section-indicator">
+                    <div class="indicator-dot"></div>
+                    <span>Live Updates</span>
+                </div>
+            </div>
+            <div class="promoted-items" id="promoted-items">
+                <!-- Promoted items will be dynamically loaded -->
+            </div>
+        </div>
+
+        <!-- Featured Items -->
+        <div class="dynamic-menu-section" id="featured-section">
+            <div class="section-header">
+                <h3 class="section-title">⭐ Seasonal Favorites</h3>
+                <div class="section-indicator">
+                    <div class="indicator-dot"></div>
+                    <span>Updated Daily</span>
+                </div>
+            </div>
+            <div class="promoted-items" id="featured-items">
+                <!-- Featured items will be dynamically loaded -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Food Menu Section -->
+    <section class="food-menu">
+        <div class="container">
+            <h2 class="text-center">Complete Menu</h2>
+            <div class="heading-border"></div>
+            
+            <!-- Menu Categories -->
+            <div class="menu-categories" id="menu-categories">
+                <div class="category-tabs">
+                    <button class="category-tab active" data-category="all">All Items</button>
+                    <button class="category-tab" data-category="entrees">Entrees</button>
+                    <button class="category-tab" data-category="drinks">Drinks</button>
+                    <button class="category-tab" data-category="desserts">Desserts</button>
+                </div>
+            </div>
+
+            <div class="grid-2" id="menu-items">
+                <!-- Menu items will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Bundle Customization Modal -->
+    <div id="bundle-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Customize Your Bundle</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Bundle customization options will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section Start -->
+    <section class="footer">
+        <div class="container">
+            <div class="grid-3">
+                <div class="text-center">
+                    <h3>About Us</h3><br>
+                    <p>Experience the future of dining with our AI-powered meal suggestions and dynamic menu optimization. We create personalized culinary experiences just for you.</p>
+                </div>
+                <div class="texr-center">
+                    <h3>Site Map</h3><br>
+                    <div class="site-links">
+                        <a href="categories.html">Categories</a>
+                        <a href="foods.html">Foods</a>
+                        <a href="foods-enhanced.html">Enhanced Menu</a>
+                        <a href="order.html">Order</a>
+                        <a href="contact.html">Contact</a>
+                        <a href="login.html">Login</a>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <h3>Social Links</h3><br>
+                    <div class="social">
+                        <ul>
+                            <li><a href="#"><img src="https://img.icons8.com/color/48/null/facebook-new.png"/></a></li>
+                            <li><a href="#"><img src="https://img.icons8.com/fluency/48/null/instagram-new.png"/></a></li>
+                            <li><a href="#"><img src="https://img.icons8.com/color/48/null/twitter--v1.png"/></a></li>
+                            <li><a href="#"><img src="https://img.icons8.com/color/48/null/linkedin-circled--v1.png"/></a></li>
+                            <li><a href="#"><img src="https://img.icons8.com/color/48/null/youtube-play.png"/></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer Section End -->
+
+    <!-- Copyright Section start -->
+    <section class="copyright">
+        <div class="container text-center">
+            <p>All rights reserved. Enhanced with AI-Powered Meal Suggestions by <a href="#">Code Arcade</a></p>
+        </div>
+        <a id="back-to-top" class="btn-primary">
+            <i class="fa fa-angle-double-up"></i>
+        </a>
+    </section>
+    <!-- Copyright Section End -->
+
+    <!-- JQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+    <!-- Jquery UI -->
+    <script src="https://code.jquery.com/ui/1.13.0/jquery-ui.js"></script>
+    <!-- Menu Data -->
+    <script src="js/menu-data.js"></script>
+    <!-- Bundle Suggestions Engine -->
+    <script src="js/bundle-suggestions.js"></script>
+    <!-- Custom JS -->
+    <script src="js/custom.js"></script>
+    <!-- Enhanced Menu JS -->
+    <script src="js/enhanced-menu.js"></script>
+</body>
+</html>
